@@ -1,0 +1,90 @@
+# TRAE 2D横版动作冒险游戏环境配置
+project:
+  name: "2D-Action-Adventure-Game"
+  version: "1.0.0"
+  type: "unity-2d-game"
+  description: "基于TRAE开发的2D横版动作冒险游戏（类似《空洞骑士》简化版）"
+
+# 工具链版本管理
+tool_chain:
+  unity:
+    version: "2023.1.10f1"
+    modules:
+      - "2d-pixel-perfect"      # 像素完美渲染
+      - "cinemachine"           # 相机控制系统
+      - "input-system"          # 新输入系统
+      - "2d-tilemap-extras"     # 瓦片地图扩展
+      - "2d-animation"          # 2D动画系统
+      - "2d-sprite"             # 2D精灵系统
+    auto_install: true
+    
+  aseprite:
+    version: "1.3.6"
+    integration:
+      auto_import: true         # 自动导入.ase文件
+      sprite_settings:
+        pixels_per_unit: 16     # 像素单位比例
+        filter_mode: "Point"    # 点过滤模式
+        compression: "None"     # 无压缩
+  
+  tiled:
+    version: "1.10.2"
+    unity_importer: true        # 启用Unity导入器
+    layer_mapping:              # 图层映射配置
+      collision: "Collision"
+      background: "Background"
+      foreground: "Foreground"
+      triggers: "Triggers"
+      platforms: "Platforms"
+
+# 远程仓库同步配置
+resource_sync:
+  git:
+    repository: "https://github.com/team/2d-adventure-game.git"
+    lfs_enabled: true
+    track_patterns:             # LFS追踪文件类型
+      - "*.png"
+      - "*.jpg"
+      - "*.psd"
+      - "*.ase"
+      - "*.tmx"
+      - "*.ogg"
+      - "*.wav"
+      - "*.mp3"
+      - "*.fbx"
+      - "*.unity"
+      - "*.asset"
+  
+  collaboration:
+    real_time_sync: true        # 实时同步开启
+    conflict_resolution: "auto" # 自动冲突解决
+    backup_interval: 300        # 备份间隔（秒）
+    max_file_size: "100MB"      # 最大文件大小
+
+# 调试和性能监控
+debug_tools:
+  unity_debugger: true
+  performance_profiler: true
+  cross_platform_testing: true
+  log_level: "debug"
+  breakpoint_persistence: true  # 断点持久化
+  animator_debugging: true      # Animator调试
+  physics_debugging: true       # 物理调试
+
+# 构建配置
+build_settings:
+  target_platforms:
+    - "Windows64"
+    - "MacOS"
+    - "Linux64"
+  optimization_level: "debug"
+  scripting_backend: "Mono"
+  api_compatibility: "NET_Standard_2_1"
+
+# 项目特定配置
+game_settings:
+  target_resolution: "1920x1080"
+  pixel_perfect: true
+  vsync: true
+  target_framerate: 60
+  physics_timestep: 0.02
